@@ -1,0 +1,3 @@
+frame_auc,frame_eer,frame_acc,frame_f1,video_auc,video_eer,model,train,test,tag,setting
+0.5106516290726816,0.5138471177944862,0.5586592178770949,0.44755244755244755,0.52,0.55,svm_rbf,kaggle_dfd,kaggle_dfd,lbp_default,within
+0.4605263157894737,0.5197994987468673,0.4692737430167598,0.3790849673202614,0.47,0.55,logreg,kaggle_dfd,kaggle_dfd,lbp_default,within
