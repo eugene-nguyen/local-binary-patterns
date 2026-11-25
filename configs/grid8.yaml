@@ -1,0 +1,30 @@
+seed: 42
+
+paths:
+  frames_dir: data/frames
+  crops_dir: data/crops
+  features_dir: data/features
+  manifest: data/manifest.csv
+  crops_csv: data/crops.csv
+  splits: data/splits.csv
+  results_dir: results
+
+frames:
+  per_video: 20            # frames sampled evenly across each video
+  max_videos_per_class: 300 # start small; set to null for everything
+
+crop:
+  size: 256                # output is size x size, color PNG (lossless)
+  margin: 0.15             # extra context around the detected face box
+
+lbp:
+  P: 16
+  R: 2
+  method: uniform
+  grid: [8, 8]
+
+split:
+  test_size: 0.2
+  # Optional: regex whose first group extracts an identity/actor from the video id,
+  # so the same person never appears in both train and test. null = split by video.
+  group_regex: '/(\d+)'
