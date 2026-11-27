@@ -1,0 +1,30 @@
+# Hugging Face only. Separate data/results folders keep it apart from the earlier
+# two-dataset experiments (data/, results/), which are left untouched.
+seed: 42
+
+paths:
+  frames_dir: data_hf/frames      # unused: HF is images, not videos
+  crops_dir: data_hf/crops        # only used if an image has to be resized
+  features_dir: data_hf/features
+  manifest: data_hf/manifest.csv
+  crops_csv: data_hf/crops.csv
+  splits: data_hf/splits.csv
+  results_dir: results_hf
+
+frames:
+  per_video: 1                    # unused for images
+  max_videos_per_class: 4000      # images per class (8,000 real + 8,000 fake)
+
+crop:
+  size: 256                       # HF images are 256x256 already
+  margin: 0.15                    # unused for images
+
+lbp:
+  P: 16
+  R: 2
+  method: uniform
+  grid: [8, 8]
+
+split:
+  test_size: 0.1                  # 0.1 gives 80% train / 10% validation / 10% test
+  group_regex: null               # HF has no identity info: every image is its own group
