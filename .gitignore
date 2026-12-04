@@ -4,3 +4,4 @@ __pycache__/
 data/
 results/*.png
 .ipynb_checkpoints/
+/results_hf

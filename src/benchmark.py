@@ -153,6 +153,8 @@ def main():
     ap.add_argument("--lbp-features", default="lbp_hf.npz")
     ap.add_argument("--freq-features", default="freq_hf.npz")
     ap.add_argument("--tag", default="hf_main")
+    ap.add_argument("--only", choices=["LBP", "Frequency"], default=None,
+                    help="run just one feature type (default: both)")
     ap.add_argument("--n-latency", type=int, default=200, help="test images used for timing")
     ap.add_argument("--repeats", type=int, default=3)
     args = ap.parse_args()
@@ -168,6 +170,8 @@ def main():
     path_of = dict(zip(crops["video_id"], crops["crop_path"]))
 
     methods = [("LBP", args.lbp_features), ("Frequency", args.freq_features)]
+    if args.only:
+        methods = [m for m in methods if m[0] == args.only]
     cpu = f"{platform.processor() or platform.machine()} ({os.cpu_count()} threads)"
     rows = []
     timing_images = None
